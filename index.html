@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Hire Onboarding</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div class="bg-white rounded-xl shadow-lg p-8 md:p-12 w-full max-w-3xl">
+
+        <!-- Form Container -->
+        <div id="form-container">
+            <!-- Header Section -->
+            <header class="text-center mb-10">
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Welcome to the Team!</h1>
+                <p class="mt-2 text-lg text-slate-600 max-w-xl mx-auto">
+                    Before you get started, please provide a few details to complete your setup.
+                </p>
+            </header>
+
+            <!-- Confirmation Message Box (for after submission) -->
+            <div id="confirmation-message" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+                <strong class="font-bold">Success!</strong>
+                <span class="block sm:inline"> Your details have been saved locally.</span>
+            </div>
+
+            <!-- Onboarding Form -->
+            <form id="onboarding-form" class="space-y-8">
+                <!-- Personal Information Section -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-slate-700 mb-6 border-b pb-2">Personal Information</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Full Legal Name -->
+                        <div>
+                            <label for="legalName" class="block text-sm font-medium text-slate-700 mb-1">Full Legal Name</label>
+                            <input type="text" id="legalName" name="legalName" placeholder="As it appears on official documents" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required>
+                        </div>
+                        <!-- Preferred Name -->
+                        <div>
+                            <label for="preferredName" class="block text-sm font-medium text-slate-700 mb-1">Preferred Name</label>
+                            <input type="text" id="preferredName" name="preferredName" placeholder="For workplace use" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200">
+                        </div>
+                        <!-- Date of Birth -->
+                        <div>
+                            <label for="dob" class="block text-sm font-medium text-slate-700 mb-1">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required>
+                        </div>
+                        <!-- Gender -->
+                        <div>
+                            <label for="gender" class="block text-sm font-medium text-slate-700 mb-1">Gender</label>
+                            <select id="gender" name="gender" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200">
+                                <option value="">(Optional)</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="nonbinary">Non-binary</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <!-- Personal Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Personal Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+353 87 123 4567" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required>
+                        </div>
+                        <!-- Personal Email -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Personal Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required>
+                        </div>
+                        <!-- Home Address -->
+                        <div class="col-span-1 md:col-span-2">
+                            <label for="address" class="block text-sm font-medium text-slate-700 mb-1">Home Address</label>
+                            <textarea id="address" name="address" rows="3" placeholder="Street, City, County, Eircode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact Section -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-slate-700 mb-6 border-b pb-2">Emergency Contact</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Contact Name -->
+                        <div>
+                            <label for="emergencyName" class="block text-sm font-medium text-slate-700 mb-1">Name</label>
+                            <input type="text" id="emergencyName" name="emergencyName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required>
+                        </div>
+                        <!-- Relationship -->
+                        <div>
+                            <label for="emergencyRelationship" class="block text-sm font-medium text-slate-700 mb-1">Relationship</label>
+                            <input type="text" id="emergencyRelationship" name="emergencyRelationship" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required>
+                        </div>
+                        <!-- Contact Phone Number -->
+                        <div>
+                            <label for="emergencyPhone" class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                            <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="+353 87 123 4567" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-colors duration-200" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center pt-4">
+                    <button type="submit" class="w-full md:w-auto px-6 py-3 bg-indigo-600 text-white font-medium rounded-md shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform duration-200 transform hover:scale-105">
+                        Save Details
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Summary Page Container (Initially Hidden) -->
+        <div id="summary-container" class="hidden">
+            <header class="text-center mb-10">
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Details Confirmed!</h1>
+                <p class="mt-2 text-lg text-slate-600 max-w-xl mx-auto">
+                    Here are the details you provided. They are now ready for automation into the HR system.
+                </p>
+                <p class="mt-4 text-xl font-semibold text-indigo-600">Your new employee number is: <span id="summary-employeeNumber" class="font-bold"></span></p>
+            </header>
+
+            <div class="space-y-6">
+                <!-- Personal Information Summary -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-slate-700 mb-4 border-b pb-2">Personal Information</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Full Legal Name</p>
+                            <p id="summary-legalName" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Preferred Name</p>
+                            <p id="summary-preferredName" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Date of Birth</p>
+                            <p id="summary-dob" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Gender</p>
+                            <p id="summary-gender" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Personal Phone Number</p>
+                            <p id="summary-phone" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Personal Email Address</p>
+                            <p id="summary-email" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="col-span-1 md:col-span-2 p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Home Address</p>
+                            <p id="summary-address" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact Summary -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-slate-700 mb-4 border-b pb-2">Emergency Contact</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Name</p>
+                            <p id="summary-emergencyName" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Relationship</p>
+                            <p id="summary-emergencyRelationship" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="text-sm font-medium text-slate-500">Phone Number</p>
+                            <p id="summary-emergencyPhone" class="text-lg font-semibold text-slate-800"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Button -->
+            <div class="text-center pt-8">
+                <button id="edit-details-btn" class="w-full md:w-auto px-6 py-3 bg-indigo-600 text-white font-medium rounded-md shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform duration-200 transform hover:scale-105">
+                    Edit Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get references to form and summary containers and elements
+        const formContainer = document.getElementById('form-container');
+        const summaryContainer = document.getElementById('summary-container');
+        const onboardingForm = document.getElementById('onboarding-form');
+        const editDetailsBtn = document.getElementById('edit-details-btn');
+
+        // Function to generate a random 8-digit employee number
+        function generateEmployeeNumber() {
+            // Generate a random number between 10,000,000 and 99,999,999
+            return Math.floor(10000000 + Math.random() * 90000000);
+        }
+
+        // Function to save form data to localStorage
+        function saveFormData(data) {
+            try {
+                const jsonData = JSON.stringify(data);
+                localStorage.setItem('newHireData', jsonData);
+                console.log('Form data saved to localStorage.');
+            } catch (e) {
+                console.error('Error saving data to localStorage:', e);
+            }
+        }
+
+        // Function to load form data from localStorage and populate the form
+        function loadFormData() {
+            try {
+                const jsonData = localStorage.getItem('newHireData');
+                if (jsonData) {
+                    const data = JSON.parse(jsonData);
+                    // Iterate through the data object and pre-fill the form fields
+                    for (const key in data) {
+                        const inputElement = onboardingForm.querySelector(`[name="${key}"]`);
+                        if (inputElement) {
+                            inputElement.value = data[key];
+                        }
+                    }
+                    console.log('Form data loaded from localStorage.');
+                    return data; // Return the loaded data
+                }
+            } catch (e) {
+                console.error('Error loading data from localStorage:', e);
+            }
+            return null; // Return null if no data is found
+        }
+
+        // Function to display the summary page with loaded data
+        function displaySummaryPage(data) {
+            if (data) {
+                // Populate the summary page elements with data
+                document.getElementById('summary-legalName').textContent = data.legalName || 'N/A';
+                document.getElementById('summary-preferredName').textContent = data.preferredName || 'N/A';
+                document.getElementById('summary-dob').textContent = data.dob || 'N/A';
+                document.getElementById('summary-gender').textContent = data.gender || 'N/A';
+                document.getElementById('summary-phone').textContent = data.phone || 'N/A';
+                document.getElementById('summary-email').textContent = data.email || 'N/A';
+                document.getElementById('summary-address').textContent = data.address || 'N/A';
+                document.getElementById('summary-emergencyName').textContent = data.emergencyName || 'N/A';
+                document.getElementById('summary-emergencyRelationship').textContent = data.emergencyRelationship || 'N/A';
+                document.getElementById('summary-emergencyPhone').textContent = data.emergencyPhone || 'N/A';
+                document.getElementById('summary-employeeNumber').textContent = data.employeeNumber || 'N/A';
+
+                // Hide the form and show the summary page
+                formContainer.classList.add('hidden');
+                summaryContainer.classList.remove('hidden');
+            }
+        }
+
+        // Handle form submission
+        onboardingForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Generate an employee number
+            const employeeNumber = generateEmployeeNumber();
+
+            // Get form data
+            const formData = {
+                legalName: onboardingForm.legalName.value,
+                preferredName: onboardingForm.preferredName.value,
+                dob: onboardingForm.dob.value,
+                gender: onboardingForm.gender.value,
+                phone: onboardingForm.phone.value,
+                email: onboardingForm.email.value,
+                address: onboardingForm.address.value,
+                emergencyName: onboardingForm.emergencyName.value,
+                emergencyRelationship: onboardingForm.emergencyRelationship.value,
+                emergencyPhone: onboardingForm.emergencyPhone.value,
+                employeeNumber: employeeNumber, // Add the new employee number
+            };
+
+            // Save data to localStorage
+            saveFormData(formData);
+
+            // Display the summary page with the new data
+            displaySummaryPage(formData);
+        });
+
+        // Handle the 'Edit Details' button click to go back to the form
+        editDetailsBtn.addEventListener('click', function() {
+            summaryContainer.classList.add('hidden');
+            formContainer.classList.remove('hidden');
+            // Show the confirmation message on the form page
+            document.getElementById('confirmation-message').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('confirmation-message').classList.add('hidden');
+            }, 5000);
+        });
+
+        // On page load, check for saved data and show the appropriate page
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedData = loadFormData();
+            if (savedData) {
+                displaySummaryPage(savedData);
+            }
+        });
+    </script>
+</body>
+</html>
